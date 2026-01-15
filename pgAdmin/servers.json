@@ -1,0 +1,15 @@
+{
+    "Servers": {        
+        "1": {
+            "Group": "Servers",
+            "Name": "AWR PostgreSQL",
+            "Host": "postgres-target",
+            "Port": 5433,
+            "MaintenanceDB": "awr",
+            "Username": "postgres", 
+            "Password": "postgres",
+            "SSLMode": "prefer",
+            "Favorite": true
+        }
+    }
+}

@@ -1,0 +1,71 @@
+services:
+  # Base de données MySQL source
+  mysql-source:
+    image: mysql:8.0
+    container_name: mysql-source
+    environment:
+      MYSQL_ROOT_PASSWORD: rootpassword
+      MYSQL_DATABASE: awr
+      MYSQL_USER: user
+      MYSQL_PASSWORD: password
+    ports:
+      - "3307:3306"
+    volumes:
+      - ./sql-dump/Dump20250602.sql:/docker-entrypoint-initdb.d/dump.sql
+      - mysql-data:/var/lib/mysql
+    command: --default-authentication-plugin=mysql_native_password
+    networks:
+      - default   
+      
+  # Base de données PostgreSQL cible
+  postgres-target:
+    image: postgres:18
+    container_name: postgres-target
+    environment:
+      POSTGRES_DB: awr
+      POSTGRES_USER: postgres
+      POSTGRES_PASSWORD: postgres
+    ports:
+      - "5433:5432"
+    volumes:
+      - postgres-data:/var/lib/postgresql
+      - ./migration:/migration
+    networks:
+      - default
+
+
+  # pgAdmin pour gérer PostgreSQL
+  pgadmin:
+    image: dpage/pgadmin4:latest
+    container_name: pgadmin-web
+    environment:
+      PGADMIN_DEFAULT_EMAIL: admin@admin.com
+      PGADMIN_DEFAULT_PASSWORD: admin123
+    ports:
+      - "5050:80"
+    volumes:
+      - ./pgAdmin/servers.json:/pgadmin4/servers.json
+    depends_on:
+      - postgres-target
+    networks:
+      - default  
+      
+  pgloader:
+    image: dimitri/pgloader:latest
+    container_name: pgloader-migration
+    volumes:
+      - ./migration:/migration
+    depends_on:
+      - mysql-source
+      - postgres-target
+    command: tail -f /dev/null
+    networks:
+      - default
+
+volumes:
+  mysql-data:
+  postgres-data:
+
+networks:
+  default:
+    driver: bridge
