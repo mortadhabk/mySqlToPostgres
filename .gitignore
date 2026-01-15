@@ -1,1 +1,45 @@
+# Fichiers de dump et sauvegarde de base de données
 sql-dump/*.sql
+*.sql.bak
+*.sql.backup
+*.dump
+*.dmp
+
+# Fichiers de données volumineux
+*.csv
+*.tsv
+*.json
+*.xml
+data/
+backups/
+
+# Fichiers de logs
+*.log
+logs/
+log/
+
+# Fichiers temporaires et cache
+*.tmp
+*.temp
+cache/
+tmp/
+
+# Fichiers pgAdmin volumineux
+pgAdmin/storage/*/logs/
+pgAdmin/storage/*/sessions/
+pgAdmin/storage/*/*.log
+
+# Fichiers de migration volumineux
+migration/*.data
+migration/*.bak
+migration/data/
+
+# Archives et fichiers compressés
+*.zip
+*.tar.gz
+*.rar
+*.7z
+
+# Fichiers système
+.DS_Store
+Thumbs.db
