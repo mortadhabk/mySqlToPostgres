@@ -4,7 +4,10 @@ sql-dump/*.sql
 *.sql.backup
 *.dump
 *.dmp
-
+# SQL dumps
+*.sql
+sql-dump/
+pgAdmin/storage/
 # Fichiers de données volumineux
 *.csv
 *.tsv
