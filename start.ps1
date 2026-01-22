@@ -43,7 +43,7 @@ function Wait-ForMySQLDump {
     
     $maxAttempts = 120  # 10 minutes max
     $attempt = 0
-    $expectedTables = 28
+    $expectedTables = 26
     $expectedBudgetRows = 1000000  # Au moins 1M de lignes dans budget
     
     do {
